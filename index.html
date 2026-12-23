@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SONORA — Play. Learn. Create.</title>
+<style>
+:root {
+  --bg:#090811;
+  --panel:#151221;
+  --purple:#9b72ed;
+  --lavender:#c6a9ff;
+  --text:#f6f1ff;
+  --muted:#aaa1ba;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 7%;border-bottom:1px solid #292238;
+  position:sticky;top:0;background:#090811ed;z-index:5;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:4px;color:white}
+.logo span{color:var(--purple)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--lavender)}
+.hero{text-align:center;padding:100px 20px 75px}
+.eyebrow{color:var(--lavender);letter-spacing:5px;font-size:12px}
+h1{font-size:clamp(48px,9vw,88px);margin:20px 0 10px;letter-spacing:5px}
+h1 span{color:var(--purple)}
+.hero p{color:var(--muted);font-size:17px;line-height:1.7}
+.button{
+  background:var(--purple);color:white;border:0;border-radius:9px;
+  padding:14px 24px;font-weight:bold;cursor:pointer;margin:10px 5px;
+}
+.button:hover{background:#8055d6}
+.button.secondary{background:#262037;border:1px solid #51416d}
+section{padding:65px 7%;scroll-margin-top:80px}
+.section-title{text-align:center;font-size:32px;margin-bottom:12px}
+.section-sub{text-align:center;color:var(--muted);margin-bottom:35px}
+.instrument-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:15px;max-width:1000px;margin:auto;
+}
+.instrument{
+  background:var(--panel);border:1px solid #302641;border-radius:14px;
+  padding:25px 12px;text-align:center;cursor:pointer;color:white;
+}
+.instrument:hover,.instrument.active{
+  border-color:var(--purple);background:#211832;
+}
+.instrument .symbol{font-size:34px;display:block;margin-bottom:12px}
+.instrument small{display:block;color:var(--muted);margin-top:7px}
+.studio{
+  max-width:1000px;margin:auto;background:var(--panel);
+  border:1px solid #302641;border-radius:18px;padding:25px;
+}
+.studio-top{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.studio h3{margin:0 0 8px}
+#instrumentName{color:var(--lavender)}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.controls label{color:var(--muted);font-size:13px}
+.controls input{accent-color:var(--purple);width:110px}
+.keys{
+  display:flex;justify-content:center;gap:3px;margin:35px auto 15px;
+  max-width:700px;height:190px;
+}
+.key{
+  flex:1;max-width:75px;border:1px solid #bbb;border-radius:0 0 8px 8px;
+  background:#f5f1ff;color:#211832;display:flex;align-items:flex-end;
+  justify-content:center;padding-bottom:12px;cursor:pointer;font-size:12px;
+}
+.key:active,.key.playing{background:#c6a9ff}
+.key.black{
+  background:#292238;color:white;border:1px solid #4b3d62;
+  height:120px;max-width:48px;margin:0 -22px;z-index:2;
+  border-radius:0 0 6px 6px;
+}
+.key.black:active,.key.black.playing{background:#8055d6}
+.pad-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+  max-width:600px;margin:30px auto;
+}
+.pad{
+  min-height:100px;background:#241b35;border:1px solid #574174;
+  color:white;border-radius:12px;font-size:16px;cursor:pointer;
+}
+.pad:active{background:var(--purple)}
+.strings{display:grid;gap:12px;max-width:650px;margin:30px auto}
+.string{
+  background:#241b35;border:1px solid #574174;color:white;
+  border-radius:10px;padding:17px;cursor:pointer;text-align:left;
+}
+.string:hover{background:#382750}
+.hidden{display:none!important}
+.info-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;max-width:950px;margin:auto;
+}
+.info-card{background:var(--panel);padding:24px;border-radius:14px;border:1px solid #302641}
+.info-card p{color:var(--muted);line-height:1.6}
+footer{text-align:center;padding:35px;color:var(--muted);border-top:1px solid #292238}
+@media(max-width:600px){
+ header{padding:16px 5%;align-items:flex-start;gap:15px;flex-direction:column}
+ nav{gap:14px}
+ .hero{padding-top:70px}
+ section{padding:50px 5%}
+ .keys{height:145px}
+ .key.black{height:90px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SON<span>O</span>RA</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#studio">Studio</a>
+    <a href="#learn">Learn</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="eyebrow">YOUR MUSIC. YOUR SPACE.</div>
+  <h1>PLAY. <span>LEARN.</span><br>CREATE.</h1>
+  <p>A creative music studio right in your browser.<br>
+  Explore instruments, experiment with sounds, and find your rhythm.</p>
+  <a href="#studio"><button class="button">ENTER THE STUDIO ↗</button></a>
+  <a href="#instruments"><button class="button secondary">EXPLORE INSTRUMENTS</button></a>
+</section>
+
+<section id="instruments">
+  <h2 class="section-title">Find Your Sound</h2>
+  <p class="section-sub">Six instruments. Endless possibilities.</p>
+  <div class="instrument-grid">
+    <button class="instrument active" data-type="piano"><span class="symbol">🎹</span>Piano<small>Keys & melodies</small></button>
+    <button class="instrument" data-type="guitar"><span class="symbol">🎸</span>Guitar<small>Strings & chords</small></button>
+    <button class="instrument" data-type="drums"><span class="symbol">🥁</span>Drums<small>Beats & rhythm</small></button>
+    <button class="instrument" data-type="bass"><span class="symbol">🎵</span>Bass<small>Low-end sounds</small></button>
+    <button class="instrument" data-type="violin"><span class="symbol">🎻</span>Violin<small>Expressive tones</small></button>
+    <button class="instrument" data-type="sax"><span class="symbol">🎷</span>Saxophone<small>Jazz-inspired sounds</small></button>
+  </div>
+</section>
+
+<section id="studio">
+  <h2 class="section-title">The Studio</h2>
+  <p class="section-sub">Choose an instrument and start playing.</p>
+  <div class="studio">
+    <div class="studio-top">
+      <div>
+        <h3 id="instrumentName">🎹 Piano</h3>
+        <div style="color:var(--muted);font-size:13px">Your sound starts here.</div>
+      </div>
+      <div class="controls">
+        <label>Volume <input id="volume" type="range" min="0" max="100" value="55"></label>
+        <button class="button secondary" id="metro">Metronome: OFF</button>
+      </div>
+    </div>
+    <div id="playArea"></div>
+    <p id="hint" style="text-align:center;color:var(--muted);font-size:13px">Tap a key to hear a note.</p>
+  </div>
+</section>
+
+<section id="learn">
+  <h2 class="section-title">Learn at Your Pace</h2>
+  <p class="section-sub">A place to begin your musical journey.</p>
+  <div class="info-grid">
+    <div class="info-card"><h3>🎼 Music Basics</h3><p>Discover notes, rhythm, tempo, and the foundations of music.</p></div>
+    <div class="info-card"><h3>🎹 Instrument Guides</h3><p>Explore how different instruments work and what makes their sounds unique.</p></div>
+    <div class="info-card"><h3>✨ Creative Practice</h3><p>Experiment with sounds and build your own musical ideas.</p></div>
+  </div>
+  <p class="section-sub" style="margin-top:25px">More interactive lessons are coming soon.</p>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About SONORA</h2>
+  <p class="section-sub" style="max-width:650px;margin-left:auto;margin-right:auto;line-height:1.8">
+    SONORA is a free creative music space designed to make exploring music simple.
+    No subscriptions. No paid instruments. Just open your browser and create.
+  </p>
+</section>
+</main>
+
+<footer>
+  <div class="logo">SON<span>O</span>RA</div>
+  <p>PLAY. LEARN. CREATE.</p>
+  <small>Made for music lovers. © 2026 SONORA.</small>
+</footer>
+
+<script>
+let audio;
+let master;
+let current = "piano";
+let metroTimer = null;
+let metroOn = false;
+
+const notes = [
+  ["C4",261.63],["D4",293.66],["E4",329.63],["F4",349.23],
+  ["G4",392.00],["A4",440.00],["B4",493.88],["C5",523.25]
+];
+
+function setupAudio(){
+  if(!audio){
+    audio = new (window.AudioContext || window.webkitAudioContext)();
+    master = audio.createGain();
+    master.gain.value = 0.55;
+    master.connect(audio.destination);
+  }
+  if(audio.state === "suspended") audio.resume();
+}
+
+function tone(freq, type="sine", duration=0.7, volume=0.35){
+  setupAudio();
+  const osc = audio.createOscillator();
+  const gain = audio.createGain();
+  osc.type = type;
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0.001,audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(volume,audio.currentTime+0.025);
+  gain.gain.exponentialRampToValueAtTime(0.001,audio.currentTime+duration);
+  osc.connect(gain);
+  gain.connect(master);
+  osc.start();
+  osc.stop(audio.currentTime+duration+0.05);
+}
+
+function drum(kind){
+  setupAudio();
+  const osc = audio.createOscillator();
+  const gain = audio.createGain();
+  osc.connect(gain);gain.connect(master);
+  if(kind==="Kick"){
+    osc.type="sine";
+    osc.frequency.setValueAtTime(140,audio.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(45,audio.currentTime+0.2);
+    gain.gain.setValueAtTime(0.9,audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001,audio.currentTime+0.25);
+    osc.start();osc.stop(audio.currentTime+0.26);
+  } else {
+    const buffer=audio.createBuffer(1,audio.sampleRate*0.18,audio.sampleRate);
+    const data=buffer.getChannelData(0);
+    for(let i=0;i<data.length;i++) data[i]=Math.random()*2-1;
+    const noise=audio.createBufferSource();noise.buffer=buffer;
+    const filter=audio.createBiquadFilter();
+    filter.type=kind==="Snare"?"highpass":"highpass";
+    filter.frequency.value=kind==="Snare"?900:6500;
+    const g=audio.createGain();
+    g.gain.setValueAtTime(0.6,audio.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,audio.currentTime+0.17);
+    noise.connect(filter);filter.connect(g);g.connect(master);
+    noise.start();
+  }
+}
+
+function playNote(freq, label){
+  if(current==="drums"){drum(label);return}
+  let type="sine", duration=0.7;
+  if(current==="piano"){type="triangle";duration=0.8}
+  if(current==="guitar"){type="triangle";duration=0.55}
+  if(current==="bass"){type="sawtooth";duration=0.5}
+  if(current==="violin"){type="sawtooth";duration=1.1}
+  if(current==="sax"){type="square";duration=0.8}
+  tone(freq,type,duration,0.3);
+}
+
+function render(){
+  const area=document.getElementById("playArea");
+  area.innerHTML="";
+  if(current==="drums"){
+    const pad=document.createElement("div");
+    pad.className="pad-grid";
+    ["Kick","Snare","Hi-hat","Tom"].forEach((name)=>{
+      const b=document.createElement("button");
+      b.className="pad";b.textContent=name;
+      b.onclick=()=>drum(name==="Hi-hat"?"Hat":name);
+      pad.appendChild(b);
+    });
+    area.appendChild(pad);
+    document.getElementById("hint").textContent="Tap the pads to create a beat.";
+    return;
+  }
+  if(current==="guitar" || current==="bass" || current==="violin" || current==="sax"){
+    const wrap=document.createElement("div");wrap.className="strings";
+    const labels=current==="guitar"?["E string","A string","D string","G string","B string","High E string"]:
+      current==="bass"?["E string","A string","D string","G string"]:
+      current==="violin"?["G string","D string","A string","E string"]:
+      ["Low note","Lower note","Middle note","Higher note"];
+    const base=current==="bass"?82.41:current==="violin"?196:current==="sax"?220:164.81;
+    labels.forEach((name,i)=>{
+      const b=document.createElement("button");b.className="string";
+      b.textContent="♪  "+name+"  —  Play";
+      b.onclick=()=>playNote(base*Math.pow(1.16,i),name);
+      wrap.appendChild(b);
+    });
+    area.appendChild(wrap);
+    document.getElementById("hint").textContent="Tap a string or note to hear its sound.";
+    return;
+  }
+  const keyboard=document.createElement("div");keyboard.className="keys";
+  notes.forEach(([name,freq])=>{
+    const b=document.createElement("button");
+    b.className="key";b.textContent=name;
+    b.onclick=()=>playNote(freq,name);
+    keyboard.appendChild(b);
+  });
+  area.appendChild(keyboard);
+  document.getElementById("hint").textContent="Tap the piano keys to play notes.";
+}
+
+function selectInstrument(type){
+  current=type;
+  const names={piano:"🎹 Piano",guitar:"🎸 Guitar",drums:"🥁 Drums",bass:"🎵 Bass",violin:"🎻 Violin",sax:"🎷 Saxophone"};
+  document.getElementById("instrumentName").textContent=names[type];
+  document.querySelectorAll(".instrument").forEach(b=>b.classList.toggle("active",b.dataset.type===type));
+  render();
+}
+
+document.querySelectorAll(".instrument").forEach(b=>{
+  b.addEventListener("click",()=>selectInstrument(b.dataset.type));
+});
+
+document.getElementById("volume").addEventListener("input",e=>{
+  if(master) master.gain.value=Number(e.target.value)/100;
+});
+
+document.getElementById("metro").addEventListener("click",()=>{
+  metroOn=!metroOn;
+  const button=document.getElementById("metro");
+  button.textContent="Metronome: "+(metroOn?"ON":"OFF");
+  if(metroOn){
+    setupAudio();
+    metroTimer=setInterval(()=>tone(880,"sine",0.08,0.18),600);
+  }else{
+    clearInterval(metroTimer);
+    metroTimer=null;
+  }
+});
+
+render();
+</script>
+</body>
+</html>
