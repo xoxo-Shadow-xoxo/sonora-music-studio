@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutorials | SONORA Academy</title>
+<style>
+:root{
+  --bg:#090811;--panel:#151221;--purple:#9b72ed;
+  --lavender:#c6a9ff;--text:#f6f1ff;--muted:#aaa1ba;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 7%;border-bottom:1px solid #292238;background:#090811;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900;letter-spacing:4px}
+.logo span{color:var(--purple)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover,nav a.active{color:var(--lavender)}
+.hero{text-align:center;padding:75px 20px 55px;background:radial-gradient(ellipse at top,#30204c 0%,#090811 65%)}
+.eyebrow{font-size:12px;letter-spacing:5px;color:var(--lavender)}
+h1{font-size:clamp(42px,8vw,75px);margin:18px 0}
+.hero p{color:var(--muted);line-height:1.7}
+.search{display:block;width:min(500px,90%);margin:28px auto 0;padding:15px 18px;border-radius:10px;border:1px solid #574174;background:#151221;color:white;font-size:15px;outline:none}
+.search:focus{border-color:var(--purple)}
+section{padding:40px 7% 65px}
+.section-heading{text-align:center;font-size:28px;margin-bottom:10px}
+.subtitle{text-align:center;color:var(--muted);margin-bottom:30px}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filter{border:1px solid #403252;background:#151221;color:var(--muted);padding:10px 17px;border-radius:25px;cursor:pointer}
+.filter.active,.filter:hover{background:var(--purple);border-color:var(--purple);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px;max-width:1100px;margin:auto}
+.card{background:var(--panel);border:1px solid #302641;border-radius:15px;padding:23px;transition:.2s}
+.card:hover{border-color:var(--purple);transform:translateY(-3px)}
+.emoji{font-size:37px}
+.card h3{margin:15px 0 8px}
+.card p{color:var(--muted);font-size:14px;line-height:1.6;min-height:43px}
+.meta{color:var(--lavender);font-size:12px;margin:14px 0}
+.open{background:var(--purple);color:white;border:0;padding:11px 16px;border-radius:8px;cursor:pointer;font-weight:bold}
+.open:hover{background:#8055d6}
+.lesson-area{display:none;max-width:850px;margin:30px auto;background:var(--panel);border:1px solid #403252;border-radius:16px;padding:28px}
+.lesson-area.show{display:block}
+.lesson-area h2{color:var(--lavender)}
+.lesson-area p{color:var(--muted);line-height:1.8}
+.lesson-box{background:#211832;padding:20px;border-radius:12px;margin:20px 0;line-height:1.8}
+.practice{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.note{padding:15px 20px;border-radius:8px;border:1px solid #574174;background:#302342;color:white;cursor:pointer}
+.note:active{background:var(--purple)}
+.done{background:#273d32;color:#c2f2d0;padding:13px;border-radius:9px;margin-top:20px;display:none}
+.done.show{display:block}
+footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid #292238}
+@media(max-width:600px){header{align-items:flex-start;gap:15px;flex-direction:column}nav{gap:14px}section{padding-left:5%;padding-right:5%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SON<span>O</span>RA</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#studio">Studio</a>
+    <a class="active" href="tutorials.html">Tutorials</a>
+    <a href="index.html#learn">Learn</a>
+    <a href="index.html#about">About</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">WELCOME TO SONORA ACADEMY</div>
+  <h1>LEARN YOUR <span style="color:var(--purple)">SOUND.</span></h1>
+  <p>From your first note to creating your own music.<br>Learn at your own pace, one lesson at a time.</p>
+  <input class="search" id="search" placeholder="⌕  Search tutorials or instruments..." aria-label="Search tutorials">
+</div>
+
+<section>
+  <h2 class="section-heading">Explore Your Academy</h2>
+  <p class="subtitle">Choose an instrument and start learning.</p>
+  <div class="filters">
+    <button class="filter active" data-level="all">All lessons</button>
+    <button class="filter" data-level="Beginner">Beginner</button>
+    <button class="filter" data-level="Intermediate">Intermediate</button>
+    <button class="filter" data-level="Advanced">Advanced</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="lesson-area" id="lesson">
+    <button class="open" id="back">← Back to tutorials</button>
+    <h2 id="lessonTitle"></h2>
+    <div class="meta" id="lessonMeta"></div>
+    <div id="lessonContent"></div>
+    <div id="practice"></div>
+    <button class="open" id="complete">Mark lesson complete ✓</button>
+    <div class="done" id="done">✓ Lesson completed! Great work. Keep learning!</div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">SON<span>O</span>RA</div>
+  <p>PLAY. LEARN. CREATE.</p>
+  <small>SONORA Academy · Learn something new every day.</small>
+</footer>
+
+<script>
+const lessons=[
+ {id:1,title:"Meet the Piano Keys",instrument:"Piano",emoji:"🎹",level:"Beginner",description:"Discover the musical notes and find your way around a keyboard.",content:"A piano uses seven main note names: C, D, E, F, G, A, and B. These notes repeat in groups as you move along the keyboard. Find a group of two black keys: the white key immediately to their left is C.",practice:"piano"},
+ {id:2,title:"Your First Guitar Strings",instrument:"Guitar",emoji:"🎸",level:"Beginner",description:"Learn the names of the six guitar strings.",content:"A standard six-string guitar is tuned E, A, D, G, B, E, from the thickest string to the thinnest. Each string has a different pitch. Learning these names helps you follow lessons and play chords.",practice:"guitar"},
+ {id:3,title:"Discover the Drum Kit",instrument:"Drums",emoji:"🥁",level:"Beginner",description:"Meet the kick, snare, hi-hat, and tom.",content:"A basic drum kit includes a kick drum, snare drum, hi-hat, and toms. The kick provides a low pulse, the snare adds a sharp accent, and the hi-hat helps keep time. Try listening to each sound separately.",practice:"drums"},
+ {id:4,title:"Meet the Bass Strings",instrument:"Bass",emoji:"🎵",level:"Beginner",description:"Explore the four strings of a standard bass guitar.",content:"A standard four-string bass is tuned E, A, D, G, from lowest to highest. Bass parts often connect the rhythm with the harmony. Start by learning the open-string notes.",practice:"bass"},
+ {id:5,title:"Your First Violin Notes",instrument:"Violin",emoji:"🎻",level:"Beginner",description:"Discover the four violin strings and their notes.",content:"A violin has four strings tuned G, D, A, and E, from lowest to highest. The bow creates sound by moving across a string. Start by learning the names and order of the strings.",practice:"violin"},
+ {id:6,title:"Meet the Saxophone",instrument:"Saxophone",emoji:"🎷",level:"Beginner",description:"Learn about the saxophone and how it creates sound.",content:"The saxophone is a woodwind instrument. A vibrating reed helps create its sound. Players use keys to change notes and control the melody. There are several types, including alto, tenor, and soprano saxophones.",practice:"sax"},
+ {id:7,title:"Understanding Musical Notes",instrument:"Music Theory",emoji:"🎼",level:"Beginner",description:"Meet note names and how they repeat.",content:"The musical alphabet uses seven letters: A, B, C, D, E, F, and G. After G, the sequence begins again at A in a higher register. The distance between two notes is called an interval.",practice:"theory"},
+ {id:8,title:"Understanding Rhythm",instrument:"Music Theory",emoji:"⏱️",level:"Beginner",description:"Explore beats, tempo, and musical timing.",content:"A beat is a steady pulse in music. Tempo describes how fast or slow that pulse is. Many songs use groups of four beats, counted 1, 2, 3, 4. Try tapping a steady pulse while listening to music.",practice:"rhythm"},
+ {id:9,title:"Build Your First Song",instrument:"Song Creation",emoji:"✨",level:"Beginner",description:"Discover how melody, rhythm, and harmony work together.",content:"A song can bring together a melody, a rhythm, and harmony. Start with a simple repeating beat. Add a short melody, then experiment with another instrument. Save your ideas as you develop them.",practice:"song"}
+];
+
+let activeLevel="all";
+let currentLesson=null;
+const grid=document.getElementById("grid");
+
+function render(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const filtered=lessons.filter(l=>(activeLevel==="all"||l.level===activeLevel)&&
+ (l.title+" "+l.instrument+" "+l.description).toLowerCase().includes(search));
+ grid.innerHTML="";
+ filtered.forEach(l=>{
+  const card=document.createElement("article");card.className="card";
+  card.innerHTML=`<div class="emoji">${l.emoji}</div><h3>${l.title}</h3><p>${l.description}</p><div class="meta">${l.instrument} · ${l.level}</div><button class="open">Start lesson →</button>`;
+  card.querySelector("button").onclick=()=>openLesson(l);
+  grid.appendChild(card);
+ });
+ if(!filtered.length)grid.innerHTML='<p style="color:var(--muted);grid-column:1/-1;text-align:center">No tutorials found. Try another search.</p>';
+}
+function openLesson(l){
+ currentLesson=l;
+ document.getElementById("lessonTitle").textContent=l.emoji+" "+l.title;
+ document.getElementById("lessonMeta").textContent=l.instrument+" · "+l.level;
+ document.getElementById("lessonContent").innerHTML='<div class="lesson-box"><h3>Lesson</h3><p>'+l.content+'</p></div>';
+ document.getElementById("practice").innerHTML="";
+ const p=document.getElementById("practice");
+ if(l.practice==="piano"||l.practice==="theory"){
+  p.innerHTML='<h3>Try the notes</h3><p>Tap a note to hear it.</p><div class="practice">'+["C","D","E","F","G","A","B"].map((n,i)=>`<button class="note" data-f="${[261.63,293.66,329.63,349.23,392,440,493.88][i]}">${n}</button>`).join("")+'</div>';
+  p.querySelectorAll("button").forEach(b=>b.onclick=()=>playTone(Number(b.dataset.f)));
+ }else if(l.practice==="drums"||l.practice==="rhythm"){
+  p.innerHTML='<h3>Try the rhythm pads</h3><div class="practice">'+["Kick","Snare","Hi-hat","Tom"].map(n=>`<button class="note">${n}</button>`).join("")+'</div>';
+  p.querySelectorAll("button").forEach(b=>b.onclick=()=>playDrum(b.textContent));
+ }else if(l.practice==="guitar"||l.practice==="bass"||l.practice==="violin"||l.practice==="sax"){
+  const names=l.practice==="guitar"?["E","A","D","G","B","E"]:l.practice==="bass"?["E","A","D","G"]:l.practice==="violin"?["G","D","A","E"]:["Low","Middle","High"];
+  p.innerHTML='<h3>Explore the notes</h3><div class="practice">'+names.map((n,i)=>`<button class="note" data-i="${i}">${n} string</button>`).join("")+'</div>';
+  p.querySelectorAll("button").forEach(b=>b.onclick=()=>playTone(164.81*Math.pow(1.25,Number(b.dataset.i))));
+ }else{
+  p.innerHTML='<p>Try combining a few notes in the SONORA Studio!</p><a class="open" href="index.html#studio" style="display:inline-block;text-decoration:none">Open Studio →</a>';
+ }
+ document.getElementById("done").classList.remove("show");
+ document.getElementById("lesson").classList.add("show");
+ document.getElementById("lesson").scrollIntoView({behavior:"smooth"});
+}
+function playTone(freq){
+ const ctx=new (window.AudioContext||window.webkitAudioContext)();
+ const osc=ctx.createOscillator(),gain=ctx.createGain();
+ osc.type="triangle";osc.frequency.value=freq;
+ gain.gain.setValueAtTime(.25,ctx.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.7);
+ osc.connect(gain);gain.connect(ctx.destination);
+ osc.start();osc.stop(ctx.currentTime+.72);
+ osc.onended=()=>ctx.close();
+}
+function playDrum(kind){
+ const ctx=new (window.AudioContext||window.webkitAudioContext)();
+ const osc=ctx.createOscillator(),gain=ctx.createGain();
+ osc.connect(gain);gain.connect(ctx.destination);
+ osc.type="sine";osc.frequency.value=kind==="Kick"?90:kind==="Tom"?180:kind==="Snare"?250:700;
+ gain.gain.setValueAtTime(.3,ctx.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.16);
+ osc.start();osc.stop(ctx.currentTime+.17);osc.onended=()=>ctx.close();
+}
+document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{
+ activeLevel=b.dataset.level;
+ document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));
+ render();
+});
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("back").onclick=()=>{
+ document.getElementById("lesson").classList.remove("show");
+ currentLesson=null;
+};
+document.getElementById("complete").onclick=()=>{
+ if(currentLesson)document.getElementById("done").classList.add("show");
+};
+render();
+</script>
+</body>
+</html>
